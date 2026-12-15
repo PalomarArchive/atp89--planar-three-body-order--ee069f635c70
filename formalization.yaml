@@ -1,0 +1,78 @@
+version: "v0.4"
+project:
+  name: "One squared distance in the planar three-body problem has minimum polynomial differential order seven"
+  description: >-
+    Fix positive masses and two distinct labels in the Newtonian three-body problem in the plane.
+    For the squared distance of that pair, the value and first six physical-time Lie derivatives
+    have a surjective joint derivative at some state in every nonempty collision-free open family.
+    The least k for which a nonzero real polynomial in the value and derivatives through k vanishes
+    on some such family is seven. For N bodies in dimension d we also prove the upper bound
+    Ms − s(s − 1)/2, with M = 2(N − 1) and s = min(d, M), using the inverse-square force law.
+    These are statements about observables on state space with only masses fixed.
+  authors: ["Amos Poznanski"]
+  responsible_maintainers: ["Amos Poznanski"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.DS]
+  msc2020: [70F07, 70F10, 34A09]
+sources:
+  - title: "One squared distance in Newtonian gravity, planar order seven and a general upper bound"
+    type: original-proof
+    relationship: other
+    note: >-
+      First public presentation by the project. The statements grew out of the author's
+      private Experiments VI and VII with AI assistance. This records provenance without
+      asserting historical priority. Earlier conjectures beyond these statements remain open here.
+  - title: "The Lie-Poisson structure of the reduced n-body problem"
+    authors: ["Holger R. Dullin"]
+    id: "arXiv:1207.5883"
+    location: "https://arxiv.org/abs/1207.5883"
+    relationship: background
+    note: "Context for rotational reduction by scalar products."
+  - title: "Orders of Input/Output Differential Equations and State-Space Dimensions"
+    authors: ["Yuan Wang", "Eduardo D. Sontag"]
+    relationship: background
+    note: "Context for the relation between state dimension and scalar differential order."
+related_formalizations: []
+status:
+  scope: >-
+    Proves existence of a common polynomial law of bounded order on a nonempty open
+    family for N at least two and d at least one, and sharp order seven and local full
+    rank in every open family for three planar bodies. Observations are Lie derivatives
+    on collision-free states. No explicit polynomial, trajectory solver, sharpness in other
+    dimensions or global reconstruction is claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: "Agent-assisted discovery, symbolic experiments, proof design, Lean 4 and Mathlib elaboration, exact arithmetic and manuscript preparation."
+      prompting_notes: "The author directed a qualitative-first search and prioritized formal verification of the minimum-order question."
+  notes: >-
+    The author directed the project and selected the scope. OpenAI assistants performed
+    substantial mathematical reasoning and wrote the Lean proof and accompanying explanations.
+    Earlier sessions also used AI-assisted review. This repository contains the complete proof.
+fidelity:
+  divergences: "The earlier general conjecture is restricted here to a general upper bound and equality for the planar three-body case."
+review:
+  status: self-assessed
+  notes: "Local Lean checks and AI-assisted statement review. No external human peer review is claimed."
+alignment:
+  namespace: NBody
+  statements:
+    - source: "README, Upper bound"
+      lean: NBody.existence
+      module: Solution
+      status: proved
+    - source: "README, Planar rank"
+      lean: NBody.planar_full
+      module: Solution
+      status: proved
+    - source: "README, Minimum order"
+      lean: NBody.planar_minimum
+      module: Solution
+      status: proved
+acknowledgements: "Lean and Mathlib contributors. AI contributions are detailed under automation."
